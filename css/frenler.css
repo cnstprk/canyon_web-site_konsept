@@ -1,0 +1,530 @@
+/* ==========================================================================
+   CANYON — Frenler sayfası (Figma "Canyon/Frenler", 1920 px)
+   Üst menü, altbilgi, butonlar ve renk/yazı değişkenleri style.css'ten gelir.
+   Bu dosya yalnızca bu sayfaya özel bölümleri tanımlar.
+   ========================================================================== */
+
+:root {
+  --img-frenler-hero: url("../images/images_yolcu.jpg");
+  --card-line: #E4E4E7;
+  --soft: var(--gray);
+}
+
+
+/* ---------- 1. SAYFA BANNER'I ---------- */
+.page-hero {
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+  color: var(--white);
+  background:
+    linear-gradient(rgba(18, 18, 18, 0.35), rgba(18, 18, 18, 0.55)),
+    var(--img-frenler-hero) center / cover no-repeat;
+}
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 88px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.page-hero-sub {
+  margin-top: 6px;
+  max-width: 1173px;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.page-hero-crumb {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0.02em;
+}
+
+
+/* ---------- 2. KATALOG DÜZENİ ---------- */
+.catalog {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+  padding: 100px 0 217px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+
+/* ---------- 3. SOL KENAR ÇUBUĞU ---------- */
+.side-block+.side-block {
+  margin-top: 32px;
+}
+
+.side-title {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  text-transform: uppercase;
+}
+
+.cat-list li+li {
+  margin-top: 3px;
+}
+
+.cat-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 6px 0 0;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.cat-list a span {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cat-list .cat-all {
+  font-weight: 600;
+}
+
+.cat-list .cat-all span {
+  font-weight: 600;
+}
+
+.cat-list .is-active {
+  padding-left: 6px;
+  background: var(--soft);
+  color: var(--red);
+}
+
+.cat-list .is-active span {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Fiyat aralığı */
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.price-range input {
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.price-range input::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--red) 65%, #D9D9DC 0);
+}
+
+.price-range input::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--red) 65%, #D9D9DC 0);
+}
+
+.price-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.price-range input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* Filtreler & stok durumu */
+.filter-list li+li {
+  margin-top: 8px;
+}
+
+.filter-list a {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.check-list li+li {
+  margin-top: 8px;
+}
+
+.check-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.check-list input {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border: 1px solid #767680;
+  border-radius: 3px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.check-list input:checked {
+  border-color: var(--red);
+  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+
+
+/* ---------- 4. ARAÇ ÇUBUĞU ---------- */
+.toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 49px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #E5E5E8;
+}
+
+.result-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.result-count .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--dark);
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort {
+  width: 172px;
+  height: 32px;
+  margin-right: 8px;
+  padding: 0 40px 0 16px;
+  appearance: none;
+  border: 1px solid #EEEEF0;
+  border-radius: 8px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M7 12h10'/%3E%3Cpath d='M10 18h4'/%3E%3C/svg%3E") right 14px center / 16px no-repeat;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.view-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #EEEEF0;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--dark);
+}
+
+.view-btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.view-btn.is-active {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--white);
+}
+
+
+/* ---------- 5. ÜRÜN KARTLARI ---------- */
+.brake-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.brake-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+}
+
+.brake-media {
+  position: relative;
+  aspect-ratio: 307 / 295;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--card-line);
+  background: var(--gray);
+}
+
+.brake-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tıklanabilir kart: başlıktaki bağlantı kartın tamamına yayılır (yalnızca detay sayfası olan kart) */
+.brake-card {
+  position: relative;
+}
+
+.brake-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.brake-card:has(h3 a) {
+  transition: transform .2s, box-shadow .2s;
+}
+
+.brake-card:has(h3 a):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.brake-card h3 a:focus-visible::after {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+
+/* Rozetler */
+.pill {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  height: 23px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pill-red {
+  left: 12px;
+  background: var(--red);
+}
+
+.pill-teal {
+  left: 74px;
+  background: var(--teal);
+}
+
+.brake-body {
+  padding: 16px 14px 14px;
+}
+
+.brake-body h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.005em;
+}
+
+.swatches {
+  display: flex;
+  gap: 5px;
+  margin-top: 4px;
+  min-height: 17px;
+}
+
+.swatches li {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+.sw-ink {
+  background: #16302F;
+}
+
+.sw-purple {
+  background: #4B1D9C;
+}
+
+.sw-cyan {
+  background: #12E6DC;
+}
+
+.sw-navy {
+  background: #27389A;
+}
+
+.sw-red {
+  background: #D90F0F;
+}
+
+.sw-yellow {
+  background: #F2C230;
+}
+
+.sw-gray {
+  background: #5B6770;
+}
+
+.sw-green {
+  background: #138A1F;
+}
+
+.brake-note {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--teal);
+}
+
+.brake-note b {
+  font-weight: 600;
+}
+
+.brake-note small {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--dark);
+}
+
+.brake-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.brake-price strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--red);
+}
+
+.brake-price s {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--muted-light);
+}
+
+/* Stokta yok: görsel koyulaşır, metin soluklaşır */
+.brake-card.is-soldout .brake-media img {
+  filter: brightness(0.45);
+}
+
+.brake-card.is-soldout .brake-body {
+  opacity: 0.5;
+}
+
+
+
+/* ---------- 6. SAYFA NUMARALARI ---------- */
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.pagination a {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pagination .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.pagination a.is-active {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+
+/* Tasarımda büyük harf */
+.back-to-top {
+  text-transform: uppercase;
+}
+
+
+/* ---------- 7. DUYARLI DÜZEN ---------- */
+@media (max-width: 1100px) {
+  .catalog {
+    grid-template-columns: 1fr;
+    padding-bottom: 96px;
+  }
+
+  .brake-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-hero h1 {
+    font-size: 56px;
+  }
+
+  .page-hero-sub {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .brake-grid {
+    grid-template-columns: 1fr;
+  }
+}

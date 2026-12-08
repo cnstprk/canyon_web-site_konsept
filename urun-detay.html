@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CANYON — Cfr Disk Çerçeve ve Fren Kiti</title>
+    <meta name="description" content="Canyon konsept çalışması: Cfr Disk Çerçeve ve Fren Kiti ürün detayı, temel özellikler, bileşenler ve aksesuarlar." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/urun-detay.css" />
+</head>
+
+<body id="ust">
+
+    <!-- İKON SETİ (Lucide, ISC lisansı) — svg içinde use etiketiyle çağrılır -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+    </svg>
+
+    <!-- 1. ÜST DUYURU ŞERİDİ -->
+    <div class="top-bar">ÜCRETSİZ KARGO VE %30 İNDİRİM - BAKIM HİZMETLERİ 599₺'DEN BAŞLAYAN FİYATLARLA</div>
+
+    <!-- 2. HEADER & ANA MENÜ (anasayfayla aynı) -->
+    <header class="site-header">
+        <div class="header-top">
+            <nav class="top-utility" aria-label="Üst bağlantılar">
+                <a href="#">TANIŞALIM</a>
+                <a href="#">BİZİMLE KEŞFETE KATIL</a>
+                <a href="#">DESTEK</a>
+            </nav>
+
+            <a href="index.html" class="logo" aria-label="Canyon ana sayfa"><img src="logos/logo_black.png" alt="CANYON" class="logo-img" /></a>
+
+            <div class="header-actions">
+                <form class="search" role="search" onsubmit="return false">
+                    <input type="search" placeholder="Bisiklet, parça veya giyim ara…" aria-label="Ara" />
+                    <button type="button" class="search-btn" aria-label="Ara">
+                        <svg class="icon"><use href="#i-search" /></svg>
+                    </button>
+                </form>
+                <a href="#" class="account"><svg class="icon"><use href="#i-user" /></svg>Hesabım</a>
+                <a href="#" class="icon-link" aria-label="Favoriler"><svg class="icon"><use href="#i-heart" /></svg><span class="badge">2</span></a>
+                <a href="#" class="icon-link" aria-label="Sepet"><svg class="icon"><use href="#i-cart" /></svg><span class="badge">3</span></a>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Ana menü">
+            <a href="#">BİSİKLETLER</a>
+            <a href="#">PARÇALAR</a>
+            <a href="#">AKSESUARLAR</a>
+            <a href="#">GİYİM</a>
+            <a href="#">ÖNE ÇIKANLAR</a>
+            <a href="#">İNDİRİM</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 3. ÜRÜN ÖZETİ: GALERİ + SATIN ALMA ALANI -->
+        <section class="pd-top container" aria-label="Ürün özeti">
+
+            <div class="pd-gallery">
+                <div class="pd-gallery-frame" role="group" aria-roledescription="galeri" aria-label="Ürün görselleri">
+                    <input type="radio" name="galeri" id="g1" class="sr-only" checked aria-label="1. görsel" />
+                    <input type="radio" name="galeri" id="g2" class="sr-only" aria-label="2. görsel" />
+                    <input type="radio" name="galeri" id="g3" class="sr-only" aria-label="3. görsel" />
+                    <input type="radio" name="galeri" id="g4" class="sr-only" aria-label="4. görsel" />
+                    <input type="radio" name="galeri" id="g5" class="sr-only" aria-label="5. görsel" />
+                    <div class="pd-slides">
+                        <figure class="pd-slide">
+                            <img src="images/images_cfrtamir.avif" alt="Cfr Disk çerçeve ve fren kiti: Gizli aks kolu ile yapılan ayar" />
+                            <div class="pd-arrows">
+                                <label for="g5"><svg class="icon"><use href="#i-prev" /></svg><span class="sr-only">Önceki görsel</span></label>
+                                <label for="g2"><svg class="icon"><use href="#i-next" /></svg><span class="sr-only">Sonraki görsel</span></label>
+                            </div>
+                        </figure>
+                        <figure class="pd-slide">
+                            <img src="images/images_aerodinamik.jpg" alt="Cfr Disk çerçeve ve fren kiti: Aerodinamik kadro ve çatal, yan görünüm" loading="lazy" />
+                            <div class="pd-arrows">
+                                <label for="g1"><svg class="icon"><use href="#i-prev" /></svg><span class="sr-only">Önceki görsel</span></label>
+                                <label for="g3"><svg class="icon"><use href="#i-next" /></svg><span class="sr-only">Sonraki görsel</span></label>
+                            </div>
+                        </figure>
+                        <figure class="pd-slide">
+                            <img src="images/images_cfrkokpit.avif" alt="Cfr Disk çerçeve ve fren kiti: Ayarlanabilir karbon kokpit" loading="lazy" />
+                            <div class="pd-arrows">
+                                <label for="g2"><svg class="icon"><use href="#i-prev" /></svg><span class="sr-only">Önceki görsel</span></label>
+                                <label for="g4"><svg class="icon"><use href="#i-next" /></svg><span class="sr-only">Sonraki görsel</span></label>
+                            </div>
+                        </figure>
+                        <figure class="pd-slide">
+                            <img src="images/images_cfrvites.avif" alt="Cfr Disk çerçeve ve fren kiti: Shimano hidrolik disk fren kaliperi" loading="lazy" />
+                            <div class="pd-arrows">
+                                <label for="g3"><svg class="icon"><use href="#i-prev" /></svg><span class="sr-only">Önceki görsel</span></label>
+                                <label for="g5"><svg class="icon"><use href="#i-next" /></svg><span class="sr-only">Sonraki görsel</span></label>
+                            </div>
+                        </figure>
+                        <figure class="pd-slide">
+                            <img src="images/images_cfrseleboru.avif" alt="Cfr Disk çerçeve ve fren kiti: Entegre aero sele borusu" loading="lazy" />
+                            <div class="pd-arrows">
+                                <label for="g4"><svg class="icon"><use href="#i-prev" /></svg><span class="sr-only">Önceki görsel</span></label>
+                                <label for="g1"><svg class="icon"><use href="#i-next" /></svg><span class="sr-only">Sonraki görsel</span></label>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pd-info">
+                <nav class="pd-crumb" aria-label="Sayfa yolu">
+                    <a href="#">Yol Bisikletleri</a> &gt; <a href="#">Yarış</a> &gt; <a href="#">Ultimate</a> &gt; <a href="frenler.html">CFR</a>
+                </nav>
+
+                <h1 class="pd-title">Cfr Disk Çerçeve ve Fren Kiti</h1>
+
+                <div class="rating pd-rating">
+                    <span class="stars stars-5" role="img" aria-label="5 üzerinden 4,6 puan"></span>
+                    <span class="rating-num">4.6</span>
+                </div>
+
+                <p class="pd-price">
+                    <strong>69.900 ₺</strong>
+                    <s>79.900 ₺</s>
+                    <span class="pd-discount">-13%</span>
+                </p>
+
+                <ul class="pd-bullets">
+                    <li>CFR - Dünya standartlarında karbon çerçeve yapısı</li>
+                    <li>Profesyoneller tarafından test edilmiş Shimano Dura-Ace Di2 vites</li>
+                    <li>Ayarlanabilir, aerodinamik, karbon fiber kokpit</li>
+                    <li>Entegre aero sele borusu</li>
+                </ul>
+
+                <form class="pd-buy" onsubmit="return false">
+                    <p class="pd-label"><a href="#">BEDEN TABLOSU</a></p>
+                    <fieldset class="pd-sizes">
+                        <legend class="pd-label"><b>TESLİMAT:</b> Çerçeve Boyutunu Seçin</legend>
+                        <label><input type="radio" name="beden" value="2XS" /><span>2XS</span></label>
+                        <label><input type="radio" name="beden" value="XS" checked /><span>XS</span></label>
+                        <label><input type="radio" name="beden" value="S" /><span>S</span></label>
+                        <label><input type="radio" name="beden" value="M" /><span>M</span></label>
+                        <label class="is-out"><input type="radio" name="beden" value="L" disabled /><span>L</span></label>
+                        <label><input type="radio" name="beden" value="XL" /><span>XL</span></label>
+                        <label class="is-out"><input type="radio" name="beden" value="2XL" disabled /><span>2XL</span></label>
+                    </fieldset>
+
+                    <fieldset class="pd-colors">
+                        <legend class="pd-label">RENK</legend>
+                        <label><input type="radio" name="renk" value="Siyah" checked /><span class="pd-swatch" title="Siyah"></span><span class="sr-only">Siyah</span></label>
+                    </fieldset>
+
+                    <div class="pd-actions">
+                        <button type="submit" class="pd-cart">SEPETE EKLE</button>
+                        <button type="button" class="pd-fav" aria-label="Favorilere ekle"><svg class="icon"><use href="#i-heart" /></svg></button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. SEKME ÇUBUĞU -->
+        <nav class="pd-tabs" aria-label="Ürün bölümleri">
+            <a href="#temel-ozellikler">TEMEL ÖZELLİKLER</a>
+            <a href="#bilesenler">BİLEŞENLER</a>
+            <a href="#aksesuarlar">AKSESUARLAR</a>
+        </nav>
+
+        <!-- 5. TEMEL ÖZELLİKLER -->
+        <section class="pd-features" id="temel-ozellikler" aria-labelledby="h-temel">
+            <div class="container">
+                <h2 class="pd-section-title" id="h-temel">TEMEL ÖZELLİKLER</h2>
+                <div class="pd-feature-grid">
+
+                    <figure class="pd-feature" tabindex="0">
+                        <img src="images/images_cfrkokpit.avif" alt="Ayarlanabilir karbon kokpit" />
+                        <figcaption>
+                            <h3>Çok yönlü, ayarlanabilir karbon kokpit</h3>
+                            <p>Kesme gerektirmeyen 20 mm yükseklik ve 50 mm genişlik ayarı sunan CP0048 Aerocockpit, Gear Groove bağlantısıyla ekipmanlarını saniyeler içinde entegre etmeni sağlar.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="pd-feature" tabindex="0">
+                        <img src="images/images_aerodinamik.jpg" alt="Aerodinamik olarak optimize edilmiş kadro ve çatal" />
+                        <figcaption>
+                            <h3>Aerodinamik olarak optimize edilmiş</h3>
+                            <p>Sürüşü yavaşlatan aerodinamik sürtünmeyi en aza indirmek için kadro hatlarını rüzgar tünelinde geliştirdik, gidon ve çatal bağlantısını kusursuzca entegre ettik.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="pd-feature" tabindex="0">
+                        <img src="images/images_cfrtamir.avif" alt="Gizlenen çıkarılabilir aks kolu" />
+                        <figcaption>
+                            <h3>Yolda hızlı ayar için gizli alet</h3>
+                            <p>Gizlenen çıkarılabilir aks kolu, yolda ihtiyacın olduğunda pratik bir TX25 aletine dönüşür. Yalnızca acil ayarlamalar için kullanılmalı, doğru tork değeri mutlaka kontrol edilmelidir.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="pd-feature" tabindex="0">
+                        <img src="images/images_cfrvites.avif" alt="Shimano Dura-Ace hidrolik disk fren kaliperi" />
+                        <figcaption>
+                            <h3>Shimano Dura-Ace Di2 R9270, 12 vitesli</h3>
+                            <p>Her hava koşulunda tam kontrol sunan Dura-Ace hidrolik disk frenler, kadroya doğrudan monte edilen yapısıyla maksimum frenleme verimliliği sağlar.</p>
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BİLEŞENLER -->
+        <section class="pd-components" id="bilesenler" aria-labelledby="h-bilesen">
+            <div class="container">
+                <h2 class="pd-section-title" id="h-bilesen">BİLEŞENLER</h2>
+                <div class="pd-comp-grid">
+
+                    <article class="pd-comp">
+                        <h3>ÇERÇEVE</h3>
+                        <div class="pd-comp-body">
+                            <p class="part-name">Çerçeve - Canyon Ultimate CFR</p>
+                            <p class="part-desc">En yeni 5. nesil Ultimate kadromuzun profesyonel seviyedeki yapısı, sertlik-ağırlık oranının zirvesini sunuyor. Dünya Turu seviyesinde yarışlarda kullanılmıştır.</p>
+                            <p><b>Aks Boyutu</b> 12x142 mm</p>
+                            <p><b>Lastik Boşluğu</b> 33 mm</p>
+                            <p><b>Malzeme</b> Karbon (CFR)</p>
+                            <p><b>Ağırlık</b> 780 g</p>
+                            <p class="part-name">Çatal - Canyon FK0146 CF Disk</p>
+                            <p><b>Aks Boyutu</b> 12x100 mm</p>
+                            <p><b>Çatal Yönlendirme Borusu Çapı</b> 1 1/4"</p>
+                            <p><b>Lastik Boşluğu</b> 33 mm</p>
+                            <p><b>Malzeme</b> Karbon (CF)</p>
+                            <p><b>Ağırlık</b> 367 g</p>
+                        </div>
+                    </article>
+
+                    <article class="pd-comp">
+                        <h3>FRENLER</h3>
+                        <div class="pd-comp-body">
+                            <p class="part-name">Vites/Fren Kolu</p>
+                            <p class="part-model">Shimano Dura Ace Di2 ST-R9270</p>
+                            <p><b>Piston Sayısı</b> 2</p>
+                            <p><b>Ağırlık</b> 330 g</p>
+                            <p class="part-name part-gap">Vites/Fren Kolu</p>
+                            <p class="part-model">Shimano BR-R9270</p>
+                            <p><b>Piston Sayısı</b> 2</p>
+                            <p><b>Ağırlık</b> 330 g</p>
+                        </div>
+                    </article>
+
+                    <article class="pd-comp">
+                        <h3>KOLTUK</h3>
+                        <div class="pd-comp-body">
+                            <p class="part-name">Sele Borusu - Canyon SP0095 CF</p>
+                            <p><b>Geri Adım</b> 15 mm</p>
+                            <p><b>Malzeme</b> Karbon (CF)</p>
+                            <p><b>Ağırlık</b> 119 g</p>
+                            <p><b>Sele Borusu Uzunluğu</b> 349 mm</p>
+                            <p><b>Sele Kelepçesi</b> 7x9 oval raylar için</p>
+                            <p><b>Sele Borusu Takma Derinliği</b></p>
+                            <p>Min 65 mm</p>
+                            <p>Max 165 mm</p>
+                        </div>
+                    </article>
+
+                    <article class="pd-comp">
+                        <h3>KOKPİT</h3>
+                        <div class="pd-comp-body">
+                            <p class="part-name">Kokpit - CP0048 PACE T-Bar</p>
+                            <p class="part-desc">50 mm genişlik ve 20 mm yükseklik ayarıyla toplam 12 farklı pozisyon sağlayan aerodinamik karbon kokpit.</p>
+                            <p><b>Malzeme</b> Karbon (CF)</p>
+                            <p><b>Ağırlık</b> 224 g</p>
+                            <p><b>Kokpit Ölçüleri (mm)</b></p>
+                            <dl class="size-table">
+                                <div><dt>2XS</dt><dd>80 - [390-440]</dd></div>
+                                <div><dt>XS - S</dt><dd>90 - [390-440]</dd></div>
+                                <div><dt>M</dt><dd>100 - [390-440]</dd></div>
+                                <div><dt>L - XL</dt><dd>110 - [390-440]</dd></div>
+                                <div><dt>2XL</dt><dd>120 - [390-440]</dd></div>
+                            </dl>
+                            <p class="part-name">Gidon Bandı - Canyon Ergospeed Gel</p>
+                            <p class="part-desc">Kaymaz, dayanıklı, üstün kaliteli ve rahat bir his veren gidon bandı.</p>
+                            <p><b>Renk</b> Siyah</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. AKSESUARLAR -->
+        <section class="pd-accessories" id="aksesuarlar" aria-labelledby="h-aksesuar">
+            <div class="container">
+                <h2 class="pd-section-title" id="h-aksesuar">AKSESUARLAR</h2>
+                <div class="pd-acc-grid">
+                    <a href="#" class="pd-acc">
+                        <span class="pd-acc-img"><img src="images/images_yedekparca.webp" alt="Kokpit koruma yapışkanları" /></span>
+                        <span class="pd-acc-info"><strong>Yedek ve Aşınma Parçaları</strong><em>34 Ürün</em></span>
+                    </a>
+                    <a href="#" class="pd-acc">
+                        <span class="pd-acc-img"><img src="images/images_uyumlu.avif" alt="Aero dirseklik aksesuarı" /></span>
+                        <span class="pd-acc-info"><strong>Uyumlu Ekipman</strong><em>6 Ürün</em></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER (anasayfayla aynı) -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col footer-brand-col">
+                <img src="logos/logo_white.png" alt="CANYON" class="footer-logo-img" />
+                <p><strong>Kesintisiz sürüşler için güvenilir parçalar.</strong><br />
+                    Kendi bisikletlerimize takmayacağımız hiçbir parçayı stoğumuza almıyoruz.</p>
+                <address>Karl-Tesche-Straße 12,<br />56073 Koblenz, Almanya</address>
+            </div>
+
+            <div class="footer-col">
+                <h4>MAĞAZA</h4>
+                <ul>
+                    <li><a href="#">Parça Bulucu</a></li>
+                    <li><a href="#">Tüm Parçalar</a></li>
+                    <li><a href="#">Yol &amp; Çakıl</a></li>
+                    <li><a href="#">Dağ</a></li>
+                    <li><a href="#">Şehir</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CANYON DÜNYASI</h4>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Atölye Test Süreci</a></li>
+                    <li><a href="#">Canyon'dan Atölye Notları</a></li>
+                    <li><a href="#">Müşteri Yorumları</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>DESTEK &amp; YARDIM</h4>
+                <ul>
+                    <li><a href="#">Aklına Takılanlar</a></li>
+                    <li><a href="#">Kadro Seri No Sorgulama</a></li>
+                    <li><a href="#">Kargo &amp; Teslimat</a></li>
+                    <li><a href="#">İade &amp; Değişim Koşulları</a></li>
+                    <li><a href="#">Ustaya Danış (İletişim)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-news">
+                <h4>ATÖLYEDEN İLK SEN DUY</h4>
+                <p>Yeni parçalar, bakım tüyoları ve özel içerikler için dostluğa katıl.</p>
+                <form class="newsletter-row" onsubmit="return false">
+                    <input type="email" placeholder="E-posta adresin..." aria-label="E-posta adresin" />
+                    <button type="button">KATIL</button>
+                </form>
+                <h4>YOLDA BİZE KATIL</h4>
+                <div class="social-row">
+                    <a href="#" aria-label="Instagram"><img src="icons/icons_instagram.png" alt="Instagram" class="social-icon-img" /></a>
+                    <a href="#" aria-label="YouTube"><svg class="social-icon-svg" viewBox="0 0 25 25" role="img" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 3h15a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM10 9v7l6-3.5Z" /></svg></a>
+                    <a href="#" aria-label="TikTok"><img src="icons/icons_tiktok.png" alt="TikTok" class="social-icon-img" /></a>
+                    <a href="#" aria-label="Strava"><img src="icons/icons_strava.png" alt="Strava" class="social-icon-img" /></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                Canyon © Telif Hakkı – 2026 Canyon Bicycles GmbH – Tüm Hakları Saklıdır
+                <strong>(Web Tasarım 101 Dersi Kapsamında Vize Konsept Çalışmasıdır)</strong>
+            </div>
+            <div class="footer-legal">
+                <a href="#">Gizlilik</a>
+                <a href="#">Şartlar</a>
+                <a href="#">Çerezler</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ÜSTE ÇIK -->
+    <a href="#ust" class="back-to-top" aria-label="Sayfanın üstüne çık">üste çık</a>
+
+</body>
+
+</html>

@@ -1,0 +1,743 @@
+/* ==========================================================================
+   CANYON — Ürün detay sayfası (Figma "Canyon/Ürün Detay", 1920 px)
+   Üst menü, altbilgi, butonlar ve renk/yazı değişkenleri style.css'ten gelir.
+   Bu dosya yalnızca bu sayfaya özel bölümleri tanımlar.
+   İçerik alanı yönergeye uygun olarak 1200 px'tir.
+   ========================================================================== */
+
+:root {
+  --pd-line: #DCDEE1;
+  --pd-band: var(--gray);
+  --pd-pill: #EF4543;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ---------- 1. ÜRÜN ÖZETİ ---------- */
+.pd-top {
+  padding-top: 93px;
+  display: grid;
+  grid-template-columns: 622px minmax(0, 1fr);
+  column-gap: 68px;
+  align-items: start;
+}
+
+/* Galeri: turkuaz çerçeve içeriden 20 px taşar (tasarımdaki 340–1002 px) */
+.pd-gallery {
+  margin-inline: -20px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: var(--teal);
+}
+
+.pd-gallery-frame {
+  position: relative;
+  aspect-ratio: 622 / 487;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #E7E7E7 0%, #D7D7D7 100%);
+}
+
+.pd-gallery-frame:has(input:focus-visible) {
+  outline: 3px solid var(--dark);
+  outline-offset: 3px;
+}
+
+/* Slider yalnızca CSS ile çalışır: gizli radio düğmeleri hangi görselin açık olduğunu tutar */
+.pd-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+
+.pd-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#g1:checked ~ .pd-slides .pd-slide:nth-child(1),
+#g2:checked ~ .pd-slides .pd-slide:nth-child(2),
+#g3:checked ~ .pd-slides .pd-slide:nth-child(3),
+#g4:checked ~ .pd-slides .pd-slide:nth-child(4),
+#g5:checked ~ .pd-slides .pd-slide:nth-child(5) {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.pd-arrows {
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  display: flex;
+  gap: 6px;
+}
+
+.pd-arrows label {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--red);
+  border-radius: 10px;
+  color: var(--red);
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.pd-arrows label:hover,
+.pd-arrows label:active {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--white);
+}
+
+.pd-arrows .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
+}
+
+/* Bilgi sütunu */
+.pd-info {
+  padding-top: 4px;
+}
+
+.pd-crumb {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.pd-crumb a:hover {
+  color: var(--red);
+}
+
+.pd-title {
+  margin-top: 11px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.pd-rating {
+  margin-top: 9px;
+}
+
+.pd-rating .stars {
+  width: 70px;
+  height: 14px;
+}
+
+.pd-rating .rating-num {
+  font-size: 13px;
+}
+
+.pd-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  height: 40px;
+}
+
+.pd-price strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 40px;
+  color: var(--red);
+}
+
+.pd-price s {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pd-discount {
+  height: 23px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--pd-pill);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pd-bullets {
+  margin-top: 17px;
+  padding-left: 26px;
+  list-style: disc;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.pd-bullets li::marker {
+  font-size: 14px;
+}
+
+/* Beden ve renk */
+.pd-buy {
+  margin-top: 23px;
+}
+
+.pd-label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.pd-label b {
+  font-weight: 700;
+}
+
+.pd-label a:hover {
+  color: var(--red);
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+.pd-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.pd-sizes legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 9px;
+}
+
+.pd-sizes label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.pd-sizes input,
+.pd-colors input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pd-sizes label span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pd-line);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+
+.pd-sizes label:hover span {
+  border-color: var(--red);
+}
+
+.pd-sizes input:checked+span {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+
+.pd-sizes input:focus-visible+span,
+.pd-colors input:focus-visible+.pd-swatch {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+/* Stokta olmayan bedenler: soluk metin + çapraz çizgi */
+.pd-sizes .is-out {
+  cursor: not-allowed;
+}
+
+.pd-sizes .is-out span {
+  position: relative;
+  color: #9A9AA0;
+}
+
+.pd-sizes .is-out:hover span {
+  border-color: var(--pd-line);
+}
+
+.pd-sizes .is-out span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top right, transparent calc(50% - 0.7px), #C4C5CA calc(50% - 0.7px), #C4C5CA calc(50% + 0.7px), transparent calc(50% + 0.7px));
+}
+
+.pd-colors {
+  margin-top: 24px;
+}
+
+.pd-colors legend {
+  margin-bottom: 8px;
+}
+
+.pd-colors label {
+  display: block;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.pd-swatch {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: #242426;
+}
+
+.pd-colors input:checked+.pd-swatch {
+  border-color: var(--teal);
+}
+
+/* Sepete ekle */
+.pd-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pd-cart {
+  width: 134px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  transition: background-color .2s;
+}
+
+.pd-cart:hover,
+.pd-cart:active,
+.pd-cart:focus-visible {
+  background: var(--red);
+}
+
+.pd-fav {
+  width: 41px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--pd-line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--dark);
+  transition: border-color .2s, color .2s;
+}
+
+.pd-fav .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.pd-fav:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+
+/* ---------- 2. SEKME ÇUBUĞU ---------- */
+.pd-tabs {
+  margin-top: 100px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  padding-right: 46px;
+  border-bottom: 2px solid #DFE0E2;
+}
+
+.pd-tabs a {
+  position: relative;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pd-tabs a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+
+.pd-tabs a:hover::after,
+.pd-tabs a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+#temel-ozellikler,
+#bilesenler,
+#aksesuarlar {
+  scroll-margin-top: 24px;
+}
+
+.pd-section-title {
+  margin-bottom: 9px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+
+/* ---------- 3. TEMEL ÖZELLİKLER ---------- */
+.pd-features {
+  padding: 68px 0 282px;
+}
+
+.pd-features .pd-section-title {
+  margin-bottom: 8px;
+}
+
+.pd-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pd-feature {
+  position: relative;
+  aspect-ratio: 311 / 292;
+  overflow: hidden;
+  border: 1px solid var(--pd-line);
+  border-radius: 8px;
+  background: #E7E7E7;
+}
+
+.pd-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Üzerine gelince / odaklanınca açıklama çıkar */
+.pd-feature figcaption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  background: rgba(18, 18, 18, 0.82);
+  color: var(--white);
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+.pd-feature:hover figcaption,
+.pd-feature:focus-visible figcaption,
+.pd-feature:focus-within figcaption {
+  opacity: 1;
+}
+
+.pd-feature:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.pd-feature figcaption h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--teal);
+  filter: brightness(1.35);
+}
+
+.pd-feature figcaption p {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+
+/* ---------- 4. BİLEŞENLER ---------- */
+.pd-components {
+  padding: 73px 0 69px;
+  background: var(--pd-band);
+}
+
+.pd-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pd-comp {
+  padding: 24px 8px 24px;
+  border: 1px solid var(--pd-line);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.pd-comp h3 {
+  margin: 0 8px;
+  padding: 0 8px 8px;
+  border-bottom: 1px solid #E4E5E8;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  color: var(--red);
+}
+
+.pd-comp-body {
+  padding: 20px 16px 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: #3A3A3F;
+}
+
+.pd-comp-body b {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.pd-comp-body .part-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.pd-comp-body .part-model {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.pd-comp-body .part-name:not(:first-child),
+.pd-comp-body .part-gap {
+  margin-top: 22px;
+}
+
+.pd-comp-body .part-desc {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.size-table div {
+  display: flex;
+}
+
+.size-table dt {
+  width: 61px;
+  flex: none;
+}
+
+/* ---------- 5. AKSESUARLAR ---------- */
+.pd-accessories {
+  padding: 108px 0 183px;
+}
+
+.pd-acc-grid {
+  width: min(1042px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Aksesuar kartı: normalde görsel kartı doldurur; üzerine gelince görsel küçülür,
+   altında başlık ve ürün sayısı belirir; fare çekilince eski boyutuna döner */
+.pd-acc {
+  height: 332px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--pd-line);
+  border-radius: 8px;
+  background: var(--gray);
+  transition: padding .35s ease, background-color .35s ease;
+}
+
+.pd-acc-img {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--gray);
+}
+
+.pd-acc img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pd-acc-info {
+  height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  opacity: 0;
+  text-align: center;
+  transition: height .35s ease, opacity .35s ease;
+}
+
+.pd-acc-info strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--dark);
+}
+
+.pd-acc-info em {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--red);
+}
+
+.pd-acc:hover,
+.pd-acc:focus-visible {
+  padding: 21px 88px 0;
+  background: var(--white);
+}
+
+.pd-acc:hover .pd-acc-info,
+.pd-acc:focus-visible .pd-acc-info {
+  height: 86px;
+  opacity: 1;
+}
+
+.pd-acc:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 6. GENİŞ EKRAN: madde metni tasarımdaki gibi tek satır ---------- */
+@media (min-width: 1500px) {
+  .pd-bullets {
+    width: max-content;
+  }
+}
+
+
+/* ---------- 7. DUYARLI DÜZEN ---------- */
+@media (max-width: 1100px) {
+  .pd-top {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .pd-gallery {
+    margin-inline: 0;
+    padding: 12px;
+  }
+
+  .pd-tabs {
+    gap: 24px;
+    padding-right: 0;
+  }
+
+  .pd-features {
+    padding-bottom: 120px;
+  }
+
+  .pd-feature-grid,
+  .pd-comp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pd-tabs {
+    gap: 16px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-inline: 16px;
+  }
+
+  .pd-tabs a {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  .pd-feature-grid,
+  .pd-comp-grid,
+  .pd-acc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-acc {
+    height: 260px;
+  }
+
+  .pd-acc:hover,
+  .pd-acc:focus-visible {
+    padding: 16px 24px 0;
+  }
+
+  .pd-accessories {
+    padding-bottom: 96px;
+  }
+}

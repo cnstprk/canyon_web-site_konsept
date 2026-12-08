@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CANYON — Ana Sayfa</title>
+    <meta name="description" content="Canyon konsept çalışması: dostuna özel bisiklet parçaları, aksesuarlar ve atölye notları." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body id="ust">
+
+    <!-- İKON SETİ (Lucide, ISC lisansı) — svg içinde use etiketiyle çağrılır -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" /></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+        <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" /><path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol>
+        <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></symbol>
+        <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol>
+        <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    </svg>
+
+    <!-- 1. ÜST DUYURU ŞERİDİ -->
+    <div class="top-bar">ÜCRETSİZ KARGO VE %30 İNDİRİM - BAKIM HİZMETLERİ 599₺'DEN BAŞLAYAN FİYATLARLA</div>
+
+    <!-- 2. HEADER & ANA MENÜ -->
+    <header class="site-header">
+        <div class="header-top">
+            <nav class="top-utility" aria-label="Üst bağlantılar">
+                <a href="#">TANIŞALIM</a>
+                <a href="#">BİZİMLE KEŞFETE KATIL</a>
+                <a href="#">DESTEK</a>
+            </nav>
+
+            <a href="#ust" class="logo" aria-label="Canyon ana sayfa"><img src="logos/logo_black.png" alt="CANYON" class="logo-img" /></a>
+
+            <div class="header-actions">
+                <form class="search" role="search" onsubmit="return false">
+                    <input type="search" placeholder="Bisiklet, parça veya giyim ara…" aria-label="Ara" />
+                    <button type="button" class="search-btn" aria-label="Ara">
+                        <svg class="icon"><use href="#i-search" /></svg>
+                    </button>
+                </form>
+                <a href="#" class="account"><svg class="icon"><use href="#i-user" /></svg>Hesabım</a>
+                <a href="#" class="icon-link" aria-label="Favoriler"><svg class="icon"><use href="#i-heart" /></svg><span class="badge">2</span></a>
+                <a href="#" class="icon-link" aria-label="Sepet"><svg class="icon"><use href="#i-cart" /></svg><span class="badge">3</span></a>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Ana menü">
+            <a href="#">BİSİKLETLER</a>
+            <a href="#">PARÇALAR</a>
+            <a href="#">AKSESUARLAR</a>
+            <a href="#">GİYİM</a>
+            <a href="#">ÖNE ÇIKANLAR</a>
+            <a href="#">İNDİRİM</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 3. HERO -->
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+                <source src="videos/video_sürüs.mp4" type="video/mp4" />
+            </video>
+            <div class="hero-text">
+                <h1>YOLUN BİTTİĞİ YERDE<br /><span class="text-red">GERÇEK DOSTLUK</span> BAŞLAR</h1>
+                <p>
+                    Asfaltın sınırlarını geride bırak, doğanın kalbinde kendi ritmini bul.
+                    Her zorlu yokuşta ve keşfedilmemiş her patikada seni yarı yolda bırakmayacak
+                    tek yol arkadaşınla tanış
+                </p>
+                <a href="#" class="btn btn-teal">YOLCULUĞA BAŞLA <svg class="icon"><use href="#i-bike" /></svg></a>
+            </div>
+        </section>
+
+        <!-- 3b. KATEGORİ ŞERİDİ -->
+        <nav class="hero-categories" aria-label="Bisiklet kategorileri">
+            <a href="#" class="hero-cat">YOL</a>
+            <a href="#" class="hero-cat">ÇAKIL</a>
+            <a href="#" class="hero-cat">DAĞ</a>
+            <a href="#" class="hero-cat">ŞEHİR</a>
+            <a href="#" class="hero-cat">TURİZM</a>
+        </nav>
+
+        <!-- 4. GÜVEN BARI -->
+        <section class="trust-strip">
+            <div class="container trust-grid">
+                <div class="trust-item">
+                    <span class="icon-box"><svg class="icon"><use href="#i-shield" /></svg></span>
+                    <div>
+                        <h4>ORİJİNAL ÜRÜNLER</h4>
+                        <p>Sipariş Sonrası Doğrudan Teslim</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="icon-box"><svg class="icon"><use href="#i-tag" /></svg></span>
+                    <div>
+                        <h4>UYGUN FİYATLAR</h4>
+                        <p>Gizli Ücretlerin Olmadığı, Adil Mağaza Fiyatlandırması</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="icon-box"><svg class="icon"><use href="#i-layers" /></svg></span>
+                    <div>
+                        <h4>GENİŞ ÇEŞİTLİLİK</h4>
+                        <p>Stokta 12.000'den Fazla Parça ve Aksesuar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DOSTUNA ÖZEL PARÇALAR -->
+        <section class="parts">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">TUTKUYLA SEÇİLMİŞ KOLEKSİYONLAR</span>
+                        <h2 class="section-title title-xl">DOSTUNA ÖZEL PARÇALAR</h2>
+                    </div>
+                    <a href="#" class="link-more">TÜM PARÇALARA GÖZ ATIN <svg class="icon"><use href="#i-arrow" /></svg></a>
+                </div>
+
+                <div class="parts-top-grid">
+                    <article class="part-card">
+                        <h3>GÜÇ AKTARMA</h3>
+                        <p>Kasetler, aynakollar ve zincirler;<br />kusursuz vites geçişleri için üretildi.</p>
+                        <img src="images/images_gücaktarma.webp" alt="Güç aktarma: zincir dişlisi" class="part-img" />
+                    </article>
+                    <article class="part-card">
+                        <h3>KOKPİT</h3>
+                        <p>Gidonlar, gidon boğazları ve elcikler;<br />size uygun şekilde ayarlandı.</p>
+                        <img src="images/images_kokpit.webp" alt="Kokpit: yol bisikleti gidonu" class="part-img" />
+                    </article>
+                </div>
+
+                <div class="parts-bottom-grid">
+                    <article class="part-card">
+                        <h3><a href="frenler.html">FRENLER</a></h3>
+                        <p>Hidrolik durdurma gücü, her<br />türlü hava koşuluna uygun.</p>
+                        <img src="images/images_fren.avif" alt="Frenler: disk fren rotoru" class="part-img" />
+                    </article>
+                    <article class="part-card">
+                        <h3>SÜSPANSİYON</h3>
+                        <p>Maşaların bakımı yapıldı ve<br />size özel ayarlandı.</p>
+                        <img src="images/images_süspansiyon.avif" alt="Süspansiyon: ön amortisör maşaları" class="part-img" />
+                    </article>
+                    <article class="part-card">
+                        <h3>GÜÇ</h3>
+                        <p>Tork için krank sistemleri;<br />tam da ihtiyaç duyulan yerde.</p>
+                        <img src="images/images_gücaktarma.webp" alt="Güç: krank takımı" class="part-img" />
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ÖNE ÇIKANLAR -->
+        <section class="featured">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">ÖNE ÇIKANLAR</h2>
+                        <p class="section-sub">Dostunla özgürlük tadını bir üst seviyeye taşı</p>
+                    </div>
+                    <a href="#" class="link-more">DAHA FAZLA ÜRÜN GÖR <svg class="icon"><use href="#i-arrow" /></svg></a>
+                </div>
+
+                <div class="products-grid">
+                    <article class="product-card">
+                        <span class="discount-badge">-13%</span>
+                        <button type="button" class="wish" aria-label="Favorilere ekle"><svg class="icon"><use href="#i-heart" /></svg></button>
+                        <div class="product-img"><img src="images/images_kırmızı.avif" alt="CFR Disk Çerçeve ve Fren Kiti" /></div>
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 4,6"></span><span class="rating-num">4.6</span></div>
+                        <h3 class="product-title">CFR Disk Çerçeve ve Fren Kiti</h3>
+                        <div class="price-row"><span class="price-new">69.900 ₺</span><s class="price-old">79.900 ₺</s></div>
+                        <div class="price-bar" aria-hidden="true"></div>
+                        <p class="product-cat">Yol Bisikletleri &gt; Yarış &gt; Ultimate &gt; CFR</p>
+                        <button type="button" class="btn-cart">SEPETE EKLE</button>
+                    </article>
+
+                    <article class="product-card">
+                        <span class="discount-badge">-22%</span>
+                        <button type="button" class="wish" aria-label="Favorilere ekle"><svg class="icon"><use href="#i-heart" /></svg></button>
+                        <div class="product-img"><img src="images/images_abusx.avif" alt="Abus X Canyon Gamechanger 2.0" /></div>
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 4,8"></span><span class="rating-num">4.8</span></div>
+                        <h3 class="product-title">Abus X Canyon Gamechanger 2.0</h3>
+                        <div class="price-row"><span class="price-new">8.970 ₺</span><s class="price-old">11.500 ₺</s></div>
+                        <div class="price-bar" aria-hidden="true"></div>
+                        <p class="product-cat">Giyim &gt; Kasklar</p>
+                        <button type="button" class="btn-cart">SEPETE EKLE</button>
+                    </article>
+
+                    <article class="product-card">
+                        <span class="discount-badge">-35%</span>
+                        <button type="button" class="wish" aria-label="Favorilere ekle"><svg class="icon"><use href="#i-heart" /></svg></button>
+                        <div class="product-img"><img src="images/images_seleborusu.webp" alt="S13 VCLS 27.2mm CF Sele Borusu" /></div>
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 4,7"></span><span class="rating-num">4.7</span></div>
+                        <h3 class="product-title">S13 VCLS 27.2mm CF Sele Borusu</h3>
+                        <div class="price-row"><span class="price-new">3.490 ₺</span><s class="price-old">5.390 ₺</s></div>
+                        <div class="price-bar" aria-hidden="true"></div>
+                        <p class="product-cat">Parçalar &gt; Sele Boruları ve Kelepçeler</p>
+                        <button type="button" class="btn-cart">SEPETE EKLE</button>
+                    </article>
+
+                    <article class="product-card">
+                        <span class="discount-badge">-31%</span>
+                        <button type="button" class="wish" aria-label="Favorilere ekle"><svg class="icon"><use href="#i-heart" /></svg></button>
+                        <div class="product-img"><img src="images/images_scampr.avif" alt="Scampr Trail Ayakkabıları" /></div>
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 4,5"></span><span class="rating-num">4.5</span></div>
+                        <h3 class="product-title">Scampr Trail Ayakkabıları</h3>
+                        <div class="price-row"><span class="price-new">3.990 ₺</span><s class="price-old">5.790 ₺</s></div>
+                        <div class="price-bar" aria-hidden="true"></div>
+                        <p class="product-cat">Giyim &gt; Ayakkabılar</p>
+                        <button type="button" class="btn-cart">SEPETE EKLE</button>
+                    </article>
+
+                    <article class="product-card">
+                        <span class="discount-badge">-32%</span>
+                        <button type="button" class="wish" aria-label="Favorilere ekle"><svg class="icon"><use href="#i-heart" /></svg></button>
+                        <div class="product-img"><img src="images/images_grizl.avif" alt="Grizl R126 Koruma Folyo Seti" /></div>
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 4,7"></span><span class="rating-num">4.7</span></div>
+                        <h3 class="product-title">Grizl R126 Koruma Folyo Seti</h3>
+                        <div class="price-row"><span class="price-new">1.490 ₺</span><s class="price-old">2.190 ₺</s></div>
+                        <div class="price-bar" aria-hidden="true"></div>
+                        <p class="product-cat">Aksesuarlar &gt; Çıkartmalar ve Dekor</p>
+                        <button type="button" class="btn-cart">SEPETE EKLE</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GÜNÜN FIRSATI -->
+        <section class="deal-banner">
+            <div class="deal-inner">
+                <p class="deal-label">Günün Fırsatı Grizl CF 6</p>
+                <h2>BİLİNMEYENE HAZIR <span class="text-red">HER ZEMİNDE ÖZGÜR</span></h2>
+                <p class="deal-sub">Ultra hafif karbon kadro ve çoklu ekipman bağlantı noktalarıyla uzun turlar için üretildi</p>
+                <a href="#" class="btn btn-teal">BİSİKLETİ SATIN AL</a>
+            </div>
+        </section>
+
+        <!-- 8. 4 SÜTUN HİZMET BARI -->
+        <section class="features-4">
+            <div class="features-4-grid">
+                <div class="feature">
+                    <span class="feature-icon"><svg class="icon"><use href="#i-bike" /></svg></span>
+                    <div>
+                        <h4>ŞEHİRDEKİ EN İYİ BİSİKLETLER</h4>
+                        <p>Özenle Seçilmiş Premium Modeller</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon"><svg class="icon"><use href="#i-package" /></svg></span>
+                    <div>
+                        <h4>GİYİM VE EKİPMAN</h4>
+                        <p>Sürüşte Test Edilmiş Giysiler</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon"><svg class="icon"><use href="#i-truck" /></svg></span>
+                    <div>
+                        <h4>EKSTRA ÜCRET YOK</h4>
+                        <p>Merkezden Montajlı Teslim</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon"><svg class="icon"><use href="#i-award" /></svg></span>
+                    <div>
+                        <h4>DENEYİM</h4>
+                        <p>30 Yılı Aşkın Hizmet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. PARÇA BULUCU -->
+        <section class="finder">
+            <h2>DOĞRU PARÇALARI DAHA HIZLI BULUN</h2>
+            <p>Dostunu belirt, sadece ona uygun parçaları görün</p>
+            <form class="finder-form" onsubmit="return false">
+                <select aria-label="Bisiklet türü"><option>Bisiklet Türü</option></select>
+                <select aria-label="Model"><option>Model Seçin</option></select>
+                <select aria-label="Yıl"><option>Yıl Seçin</option></select>
+                <select aria-label="Vites sistemi"><option>Vites Sistemi</option></select>
+                <button type="button" class="btn btn-teal btn-sm">PARÇALARI BUL <svg class="icon"><use href="#i-search" /></svg></button>
+            </form>
+        </section>
+
+        <!-- 10. MÜŞTERİ YORUMLARI & 11. ATÖLYE / YOL KALİTESİ -->
+        <section class="reviews-promos">
+            <div class="container">
+                <div class="reviews-grid">
+                    <article class="review-card">
+                        <div class="rating"><span class="stars stars-4" role="img" aria-label="5 üzerinden 4,5"></span><span class="rating-num">4.5</span></div>
+                        <h4>Harika kalite, hızlı teslimat</h4>
+                        <p>Salı günü komple set sipariş ettim; Cuma günü elime ulaştı. Düzgün bir şekilde paketlenmişti ve eksiksizdi.</p>
+                        <div class="review-author"><b>A. Mircioğlu</b> · 2 gün önce</div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 5"></span><span class="rating-num">5.0</span></div>
+                        <h4>Tam olarak ihtiyacım olan parça</h4>
+                        <p>Uyumluluk aracı, parçayı ilk denemede buldu. Uyar mı diye tahmin yürütmek ya da iade süreciyle uğraşmak zorunda kalmadım; tüm parçalar tam oturdu.</p>
+                        <div class="review-author"><b>T. Yılmaz</b> · 1 hafta önce</div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="rating"><span class="stars stars-4" role="img" aria-label="5 üzerinden 4"></span><span class="rating-num">4.0</span></div>
+                        <h4>Bisikletlerden gerçekten anlıyorlar</h4>
+                        <p>Fren uyumluluğu hakkında bilgi almak istedim ve kısa sürede net bir yanıt aldım. Bugünlerde pek rastlanan bir durum değil.</p>
+                        <div class="review-author"><b>S. Karahan</b> · 2 hafta önce</div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="rating"><span class="stars stars-5" role="img" aria-label="5 üzerinden 5"></span><span class="rating-num">5.0</span></div>
+                        <h4>Bulduğumuz en iyi fiyatlar</h4>
+                        <p>Satın almadan önce beş mağazayı karşılaştırdık. Canyon hepsinden daha iyiydi; gönderimi de en hızlı şekilde gerçekleştirdi.</p>
+                        <div class="review-author"><b>Z. Arslan ve K. Arslan</b> · 8 saat önce</div>
+                    </article>
+                </div>
+
+                <div class="promo-2-grid">
+                    <article class="promo-card promo-atolye">
+                        <span class="promo-eyebrow">ATÖLYE ÇALIŞMASI TEMEL BİLGİLERİ</span>
+                        <h3>SAĞLAM PARÇALAR - İYİ PERFORMANS</h3>
+                        <p>Teknisyenlerimizin her gün güvendiği parçalar</p>
+                        <a href="#" class="btn btn-red btn-sm">PARÇALARI KEŞFET</a>
+                    </article>
+                    <article class="promo-card promo-yol">
+                        <span class="promo-eyebrow">YOL KALİTESİ</span>
+                        <h3>YÜKSEK KALİTE - DÜRÜST FİYATLANDIRMA</h3>
+                        <p>Doğrudan üreticiden, üst düzey teknik özellikler</p>
+                        <a href="#" class="btn btn-red btn-sm">ÜRÜNLERİ İNCELE</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. SENİN RUHUNDA, CANYON KALİTESİNDE -->
+        <section class="quality-section">
+            <div class="quality-grid">
+                <div class="quality-left">
+                    <span class="eyebrow">BİSİKLETİNİZ TEMEL ALINARAK TASARLANDI</span>
+                    <h2>SENİN RUHUNDA, CANYON KALİTESİNDE<br /><span class="text-teal">ALGORİTMA DEĞİL</span> USTA ONAYLI.</h2>
+                    <p>
+                        Her dost önce atölyemizde güzelce ağırlanır. En çetin hava ve yol
+                        koşullarına dayanmayan hiçbir ürüne yer vermeyiz.
+                    </p>
+                    <a href="#" class="link-more">HİKAYEYİ OKU, ÜRÜNLERİ GÖR <svg class="icon"><use href="#i-arrow" /></svg></a>
+                </div>
+
+                <div class="quality-center">
+                    <img src="images/images_kırmızı.avif" alt="Kırmızı Canyon dağ bisikleti" />
+                </div>
+
+                <div class="quality-list">
+                    <h3>SINIR TANIMAYAN SÜRÜŞLER İÇİN TAM UYUMLU PARÇALAR</h3>
+                    <ul>
+                        <li>
+                            <h4>Şasenize uygunluğu doğrulanmıştır</h4>
+                            <p>Her bir kayıt, standartlara göre kontrol edilir; böylece sipariş ettiğiniz yeni dostunuz, aracınıza tam uyum sağlayan parçadır.</p>
+                        </li>
+                        <li>
+                            <h4>Atölye kalitesinde bileşenler</h4>
+                            <p>Kendi bisikletimize takmayacağımız hiçbir parçayı stoğumuza almıyoruz.</p>
+                        </li>
+                        <li>
+                            <h4>Uğraştırmayan iade süreci</h4>
+                            <p>Otuz gün süre, stok yenileme ücreti yok; gönderdiğimiz her siparişin kutusunda önceden ödenmiş bir iade etiketi bulunur.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. CANYON ATÖLYE NOTLARI -->
+        <section class="notes">
+            <div class="container container-1200">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">CANYON ATÖLYE NOTLARI</h2>
+                        <p class="section-sub">Ekibimizin masasında olan bitenler, bakım tüyoları ve sürüş notları</p>
+                    </div>
+                    <a href="#" class="link-more">TÜM NOTLARI GÖR <svg class="icon"><use href="#i-arrow" /></svg></a>
+                </div>
+
+                <div class="notes-grid">
+                    <article class="note-card">
+                        <img src="images/images_vites.png" alt="Elektronik vites bakımı yapan teknisyen" class="note-img" />
+                        <h3>ELEKTRONİK VİTES GEÇİŞİNE DEĞER Mİ?</h3>
+                        <p>Mekanik ve elektronik grup setlerin uzun ömür, bakım kolaylığı ve gerçek sürüş koşulları altındaki karşılaştırması.</p>
+                        <time class="note-date" datetime="2026-11-13">13 Kasım 2026</time>
+                    </article>
+
+                    <article class="note-card">
+                        <img src="images/images_lastik.png" alt="Tekerlek bakımı yapan teknisyen" class="note-img" />
+                        <h3>DOĞRU LASTİK BASINCI NEDEN HER ŞEYİ DEĞİŞTİRİR?</h3>
+                        <p>Hem asfalt hem gravel parkurlarda yol tutuşunu artırıp yuvarlanma direncini düşüren ideal basınç rehberi.</p>
+                        <time class="note-date" datetime="2026-11-05">5 Kasım 2026</time>
+                    </article>
+
+                    <article class="note-card">
+                        <img src="images/images_sürüs.png" alt="Atölyede asılı duran bisikletler" class="note-img" />
+                        <h3>KIŞ SÜRÜŞLERİ ÖNCESİ KADRO VE RULMAN BAKIMI</h3>
+                        <p>Çamur ve yağmurun bisikletinize zarar vermesini önlemek için atölyemizde uyguladığımız 5 temel koruma adımı.</p>
+                        <time class="note-date" datetime="2026-10-22">22 Ekim 2026</time>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. ATÖLYEYE SORULANLAR -->
+        <section class="faq">
+            <div class="container container-1200 faq-grid">
+                <div class="faq-left">
+                    <h2 class="section-title">ATÖLYEYE SORULANLAR</h2>
+                    <p class="section-sub">Parça testleri, kurulum ve kargo hakkında en çok merak edilenler</p>
+                    <a href="#" class="btn btn-teal btn-sm">USTAYA DANIŞ</a>
+                    <img src="images/images_ustayasor.webp" alt="Atölyede bir müşteriye bisiklet ayarı yapan usta" class="faq-img" />
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Seçtiğim parçanın Canyon bisikletime tam uyacağından nasıl emin olabilirim?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+                        <p>Parça Bulucu'da bisiklet türünü, modelini ve yılını seçtiğinde yalnızca sana uyan parçalar listelenir.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Sunduğunuz ürünler test edilmiş orijinal parçalar mı?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+                        <p>Evet. Kendi bisikletlerimize takmayacağımız hiçbir parçayı stoğumuza almıyoruz.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Satın aldığım parçaların montajını kendim yapabilir miyim?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+                        <p>Çoğu parça için evet. Zor montajlarda Ustaya Danış bölümünden destek alabilirsin.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Siparişim ne zaman kargolanır ve iade edebilir miyim?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+                        <p>Siparişler hızlıca kargolanır. Otuz gün içinde, stok yenileme ücreti olmadan iade edebilirsin.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Bisikletimin üretim yılını veya tam modelini bilmiyorsam ne yapmalıyım?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+                        <p>Kadro Seri No Sorgulama sayfasından bisikletinin modelini ve yılını öğrenebilirsin.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 15. FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col footer-brand-col">
+                <img src="logos/logo_white.png" alt="CANYON" class="footer-logo-img" />
+                <p><strong>Kesintisiz sürüşler için güvenilir parçalar.</strong><br />
+                    Kendi bisikletlerimize takmayacağımız hiçbir parçayı stoğumuza almıyoruz.</p>
+                <address>Karl-Tesche-Straße 12,<br />56073 Koblenz, Almanya</address>
+            </div>
+
+            <div class="footer-col">
+                <h4>MAĞAZA</h4>
+                <ul>
+                    <li><a href="#">Parça Bulucu</a></li>
+                    <li><a href="#">Tüm Parçalar</a></li>
+                    <li><a href="#">Yol &amp; Çakıl</a></li>
+                    <li><a href="#">Dağ</a></li>
+                    <li><a href="#">Şehir</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CANYON DÜNYASI</h4>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Atölye Test Süreci</a></li>
+                    <li><a href="#">Canyon Atölye Notları</a></li>
+                    <li><a href="#">Müşteri Yorumları</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>DESTEK &amp; YARDIM</h4>
+                <ul>
+                    <li><a href="#">Aklına Takılanlar</a></li>
+                    <li><a href="#">Kadro Seri No Sorgulama</a></li>
+                    <li><a href="#">Kargo &amp; Teslimat</a></li>
+                    <li><a href="#">İade &amp; Değişim Koşulları</a></li>
+                    <li><a href="#">Ustaya Danış (İletişim)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-news">
+                <h4>ATÖLYEDEN İLK SEN DUY</h4>
+                <p>Yeni parçalar, bakım tüyoları ve özel içerikler için dostluğa katıl.</p>
+                <form class="newsletter-row" onsubmit="return false">
+                    <input type="email" placeholder="E-posta adresin..." aria-label="E-posta adresin" />
+                    <button type="button">KATIL</button>
+                </form>
+                <h4>YOLDA BİZE KATIL</h4>
+                <div class="social-row">
+                    <a href="#" aria-label="Instagram"><img src="icons/icons_instagram.png" alt="Instagram" class="social-icon-img" /></a>
+                    <a href="#" aria-label="YouTube"><svg class="social-icon-svg" viewBox="0 0 25 25" role="img" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 3h15a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM10 9v7l6-3.5Z" /></svg></a>
+                    <a href="#" aria-label="TikTok"><img src="icons/icons_tiktok.png" alt="TikTok" class="social-icon-img" /></a>
+                    <a href="#" aria-label="Strava"><img src="icons/icons_strava.png" alt="Strava" class="social-icon-img" /></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                Canyon © Telif Hakkı – 2026 Canyon Bicycles GmbH – Tüm Hakları Saklıdır
+                <strong>(Web Tasarım 101 Dersi Kapsamında Vize Konsept Çalışmasıdır)</strong>
+            </div>
+            <div class="footer-legal">
+                <a href="#">Gizlilik</a>
+                <a href="#">Şartlar</a>
+                <a href="#">Çerezler</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ÜSTE ÇIK -->
+    <a href="#ust" class="back-to-top" aria-label="Sayfanın üstüne çık">üste çık</a>
+
+</body>
+
+</html>

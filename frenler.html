@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CANYON — Frenler</title>
+    <meta name="description" content="Canyon konsept çalışması: fren sistemleri, disk çerçeve ve fren kitleri." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/frenler.css" />
+</head>
+
+<body id="ust">
+
+    <!-- İKON SETİ (Lucide, ISC lisansı) — svg içinde use etiketiyle çağrılır -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" /><line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" /><line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" /><line x1="14" x2="14" y1="2" y2="6" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="16" x2="16" y1="18" y2="22" /></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01" /><path d="M3 18h.01" /><path d="M3 6h.01" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M8 6h13" /></symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+    </svg>
+
+    <!-- 1. ÜST DUYURU ŞERİDİ -->
+    <div class="top-bar">ÜCRETSİZ KARGO VE %30 İNDİRİM - BAKIM HİZMETLERİ 599₺'DEN BAŞLAYAN FİYATLARLA</div>
+
+    <!-- 2. HEADER & ANA MENÜ (anasayfayla aynı) -->
+    <header class="site-header">
+        <div class="header-top">
+            <nav class="top-utility" aria-label="Üst bağlantılar">
+                <a href="#">TANIŞALIM</a>
+                <a href="#">BİZİMLE KEŞFETE KATIL</a>
+                <a href="#">DESTEK</a>
+            </nav>
+
+            <a href="index.html" class="logo" aria-label="Canyon ana sayfa"><img src="logos/logo_black.png" alt="CANYON" class="logo-img" /></a>
+
+            <div class="header-actions">
+                <form class="search" role="search" onsubmit="return false">
+                    <input type="search" placeholder="Bisiklet, parça veya giyim ara…" aria-label="Ara" />
+                    <button type="button" class="search-btn" aria-label="Ara">
+                        <svg class="icon"><use href="#i-search" /></svg>
+                    </button>
+                </form>
+                <a href="#" class="account"><svg class="icon"><use href="#i-user" /></svg>Hesabım</a>
+                <a href="#" class="icon-link" aria-label="Favoriler"><svg class="icon"><use href="#i-heart" /></svg><span class="badge">2</span></a>
+                <a href="#" class="icon-link" aria-label="Sepet"><svg class="icon"><use href="#i-cart" /></svg><span class="badge">3</span></a>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Ana menü">
+            <a href="#">BİSİKLETLER</a>
+            <a href="#">PARÇALAR</a>
+            <a href="#">AKSESUARLAR</a>
+            <a href="#">GİYİM</a>
+            <a href="#">ÖNE ÇIKANLAR</a>
+            <a href="#">İNDİRİM</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 3. SAYFA BANNER'I -->
+        <section class="page-hero">
+            <h1>FREN SİSTEMLERİ</h1>
+            <p class="page-hero-sub">Sınırları zorlayan sürüşlerde maksimum durdurma gücü ve hassas kontrol için atölye onaylı fren parçaları</p>
+            <p class="page-hero-crumb">TUTKUYLA SEÇİLMİŞ KOLEKSİYONLAR &gt; FRENLER</p>
+        </section>
+
+        <!-- 4. KATALOG: SOL FİLTRE + ÜRÜN IZGARASI -->
+        <div class="catalog">
+
+            <!-- Sol kenar çubuğu -->
+            <aside class="sidebar" aria-label="Filtreler">
+                <section class="side-block">
+                    <h2 class="side-title">KATEGORİLER</h2>
+                    <ul class="cat-list">
+                        <li><a href="#" class="cat-all">Hepsi <span>205</span></a></li>
+                        <li><a href="#">Bisikletler <span>42</span></a></li>
+                        <li><a href="#">Güç Aktarma <span>18</span></a></li>
+                        <li><a href="#">Kokpit <span>22</span></a></li>
+                        <li><a href="#" class="is-active" aria-current="page">Frenler <span>33</span></a></li>
+                        <li><a href="#">Süspansiyon <span>14</span></a></li>
+                        <li><a href="#">Giyim <span>21</span></a></li>
+                        <li><a href="#">Aksesuar <span>15</span></a></li>
+                        <li><a href="#">Öne Çıkanlar <span>12</span></a></li>
+                        <li><a href="#">İndirimdekiler <span>28</span></a></li>
+                    </ul>
+                </section>
+
+                <section class="side-block">
+                    <h2 class="side-title">FİYAT</h2>
+                    <div class="price-range">
+                        <span>0 ₺</span>
+                        <input type="range" min="0" max="250000" value="162500" aria-label="En yüksek fiyat" />
+                        <span>250.000 ₺</span>
+                    </div>
+                </section>
+
+                <section class="side-block">
+                    <h2 class="side-title">FİLTRELER</h2>
+                    <ul class="filter-list">
+                        <li><a href="#">Bisiklet Türü</a></li>
+                        <li><a href="#">Fren Tipi</a></li>
+                        <li><a href="#">Rotor Çapı</a></li>
+                    </ul>
+                </section>
+
+                <section class="side-block">
+                    <h2 class="side-title">STOK DURUMU</h2>
+                    <ul class="check-list">
+                        <li><label><input type="checkbox" /> Yeni Gelenler</label></li>
+                        <li><label><input type="checkbox" /> Sadece Stoktakiler</label></li>
+                        <li><label><input type="checkbox" /> İndirimdekiler</label></li>
+                    </ul>
+                </section>
+            </aside>
+
+            <!-- Ürün alanı -->
+            <section class="catalog-main" aria-label="Ürünler">
+                <div class="toolbar">
+                    <p class="result-count"><svg class="icon"><use href="#i-sliders" /></svg>Toplam 33 üründen 27 - 33 arası</p>
+                    <div class="toolbar-actions">
+                        <select class="sort" aria-label="Sırala">
+                            <option>Sırala</option>
+                            <option>Fiyat: Düşükten yükseğe</option>
+                            <option>Fiyat: Yüksekten düşüğe</option>
+                            <option>İndirim oranı</option>
+                        </select>
+                        <button type="button" class="view-btn is-active" aria-label="Izgara görünümü" aria-pressed="true"><svg class="icon"><use href="#i-grid" /></svg></button>
+                        <button type="button" class="view-btn" aria-label="Liste görünümü" aria-pressed="false"><svg class="icon"><use href="#i-list" /></svg></button>
+                    </div>
+                </div>
+
+                <div class="brake-grid">
+
+                    <article class="brake-card">
+                        <div class="brake-media">
+                            <span class="pill pill-red">-13%</span>
+                            <img src="images/images_frenler_cfr.jpg" alt="CFR Disk Çerçeve ve Fren Kiti" />
+                        </div>
+                        <div class="brake-body">
+                            <h3><a href="urun-detay.html">CFR Disk Çerçeve ve Fren Kiti</a></h3>
+                            <ul class="swatches" aria-label="Renk seçenekleri">
+                                <li class="sw-ink"></li>
+                            </ul>
+                            <p class="brake-price"><strong>69.900 ₺</strong><s>79.900 ₺</s></p>
+                        </div>
+                    </article>
+
+                    <article class="brake-card">
+                        <div class="brake-media">
+                            <span class="pill pill-red">-13%</span>
+                            <img src="images/images_aeroadcfr.avif" alt="Aeroad CFR Disk Çerçeve ve Fren Kiti" />
+                        </div>
+                        <div class="brake-body">
+                            <h3>Aeroad CFR Disk Çerçeve ve Fren Kiti</h3>
+                            <ul class="swatches" aria-label="Renk seçenekleri">
+                                <li class="sw-ink"></li>
+                            </ul>
+                            <p class="brake-price"><strong>69.900 ₺</strong><s>79.900 ₺</s></p>
+                        </div>
+                    </article>
+
+                    <article class="brake-card">
+                        <div class="brake-media">
+                            <img src="images/images_cfrmavi.avif" alt="Aeroad CF SLX Disk Kadro ve Fren Kiti" />
+                        </div>
+                        <div class="brake-body">
+                            <h3>Aeroad CF SLX Disk Kadro ve Fren Kiti</h3>
+                            <ul class="swatches" aria-label="Renk seçenekleri">
+                                <li class="sw-ink"></li>
+                                <li class="sw-purple"></li>
+                                <li class="sw-cyan"></li>
+                                <li class="sw-navy"></li>
+                                <li class="sw-red"></li>
+                                <li class="sw-yellow"></li>
+                                <li class="sw-gray"></li>
+                            </ul>
+                            <p class="brake-price"><strong>53.745 ₺</strong></p>
+                        </div>
+                    </article>
+
+                    <article class="brake-card">
+                        <div class="brake-media">
+                            <img src="images/images_frenler_aeroad_cfr2.jpg" alt="Aeroad CFR Disk Çerçeve ve Fren Kiti, siyah" />
+                        </div>
+                        <div class="brake-body">
+                            <h3>Aeroad CFR Disk Çerçeve ve Fren Kiti</h3>
+                            <ul class="swatches" aria-label="Renk seçenekleri">
+                                <li class="sw-ink"></li>
+                                <li class="sw-green"></li>
+                            </ul>
+                            <p class="brake-price"><strong>58.868 ₺</strong></p>
+                        </div>
+                    </article>
+
+                    <article class="brake-card">
+                        <div class="brake-media">
+                            <span class="pill pill-red">-50%</span>
+                            <span class="pill pill-teal">YENİLENMİŞ</span>
+                            <img src="images/images_cfrpembe.avif" alt="Aeroad CFR Disk Çerçeve Seti Takım CSR" />
+                        </div>
+                        <div class="brake-body">
+                            <h3>Aeroad CFR Disk Çerçeve Seti Takım CSR</h3>
+                            <p class="brake-note"><b>Yenilenmiş</b></p>
+                            <p class="brake-price"><strong>31.050 ₺</strong><s>62.100 ₺</s></p>
+                        </div>
+                    </article>
+
+                    <article class="brake-card">
+                        <div class="brake-media">
+                            <span class="pill pill-red">-25%</span>
+                            <span class="pill pill-teal">YENİLENMİŞ</span>
+                            <img src="images/images_speedmaxkırmızı.avif" alt="Speedmax CFR Disk Di2" />
+                        </div>
+                        <div class="brake-body">
+                            <h3>Speedmax CFR Disk Di2</h3>
+                            <p class="brake-note"><b>Yenilenmiş</b> <small>(Shimano Dura-Ace Di2, DT İsviçre ARC 1100 Dicu)</small></p>
+                            <p class="brake-price"><strong>120.000 ₺</strong><s>160.000 ₺</s></p>
+                        </div>
+                    </article>
+
+                    <article class="brake-card is-soldout">
+                        <div class="brake-media">
+                            <span class="pill pill-red">-6%</span>
+                            <span class="pill pill-teal">STOKTA YOK</span>
+                            <img src="images/images_speedmaxgri.jpg" alt="Speedmax CF 8 Disk Di2" />
+                        </div>
+                        <div class="brake-body">
+                            <h3>Speedmax CF 8 Disk Di2</h3>
+                            <p class="brake-note"><b>Stokta Yok</b> <small>(Shimano Ultegra Di2, DT İsviçre ARC 1400 Dicut)</small></p>
+                            <p class="brake-price"><strong>150.400 ₺</strong><s>160.000 ₺</s></p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Sayfa numaraları -->
+                <nav class="pagination" aria-label="Sayfa numaraları">
+                    <a href="#" aria-label="Önceki sayfa"><svg class="icon"><use href="#i-prev" /></svg></a>
+                    <a href="#">1</a>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                    <a href="#" class="is-active" aria-current="page">4</a>
+                    <a href="#" aria-label="Sonraki sayfa"><svg class="icon"><use href="#i-next" /></svg></a>
+                </nav>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 5. FOOTER (anasayfayla aynı) -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col footer-brand-col">
+                <img src="logos/logo_white.png" alt="CANYON" class="footer-logo-img" />
+                <p><strong>Kesintisiz sürüşler için güvenilir parçalar.</strong><br />
+                    Kendi bisikletlerimize takmayacağımız hiçbir parçayı stoğumuza almıyoruz.</p>
+                <address>Karl-Tesche-Straße 12,<br />56073 Koblenz, Almanya</address>
+            </div>
+
+            <div class="footer-col">
+                <h4>MAĞAZA</h4>
+                <ul>
+                    <li><a href="#">Parça Bulucu</a></li>
+                    <li><a href="#">Tüm Parçalar</a></li>
+                    <li><a href="#">Yol &amp; Çakıl</a></li>
+                    <li><a href="#">Dağ</a></li>
+                    <li><a href="#">Şehir</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CANYON DÜNYASI</h4>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Atölye Test Süreci</a></li>
+                    <li><a href="#">Canyon'dan Atölye Notları</a></li>
+                    <li><a href="#">Müşteri Yorumları</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>DESTEK &amp; YARDIM</h4>
+                <ul>
+                    <li><a href="#">Aklına Takılanlar</a></li>
+                    <li><a href="#">Kadro Seri No Sorgulama</a></li>
+                    <li><a href="#">Kargo &amp; Teslimat</a></li>
+                    <li><a href="#">İade &amp; Değişim Koşulları</a></li>
+                    <li><a href="#">Ustaya Danış (İletişim)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-news">
+                <h4>ATÖLYEDEN İLK SEN DUY</h4>
+                <p>Yeni parçalar, bakım tüyoları ve özel içerikler için dostluğa katıl.</p>
+                <form class="newsletter-row" onsubmit="return false">
+                    <input type="email" placeholder="E-posta adresin..." aria-label="E-posta adresin" />
+                    <button type="button">KATIL</button>
+                </form>
+                <h4>YOLDA BİZE KATIL</h4>
+                <div class="social-row">
+                    <a href="#" aria-label="Instagram"><img src="icons/icons_instagram.png" alt="Instagram" class="social-icon-img" /></a>
+                    <a href="#" aria-label="YouTube"><svg class="social-icon-svg" viewBox="0 0 25 25" role="img" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 3h15a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM10 9v7l6-3.5Z" /></svg></a>
+                    <a href="#" aria-label="TikTok"><img src="icons/icons_tiktok.png" alt="TikTok" class="social-icon-img" /></a>
+                    <a href="#" aria-label="Strava"><img src="icons/icons_strava.png" alt="Strava" class="social-icon-img" /></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                Canyon © Telif Hakkı – 2026 Canyon Bicycles GmbH – Tüm Hakları Saklıdır
+                <strong>(Web Tasarım 101 Dersi Kapsamında Vize Konsept Çalışmasıdır)</strong>
+            </div>
+            <div class="footer-legal">
+                <a href="#">Gizlilik</a>
+                <a href="#">Şartlar</a>
+                <a href="#">Çerezler</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ÜSTE ÇIK -->
+    <a href="#ust" class="back-to-top" aria-label="Sayfanın üstüne çık">üste çık</a>
+
+</body>
+
+</html>
